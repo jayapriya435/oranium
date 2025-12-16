@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Syllabus Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #003d82; }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #003d82;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover { background: #0052a3; }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>🧪 Test Syllabus Email Form</h2>
+        <p>Use this form to test if the syllabus email backend is working correctly.</p>
+
+        <form id="testForm">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required value="Test User">
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required placeholder="your-email@gmail.com">
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel" id="mobile" name="mobile" required value="9876543210">
+
+            <label for="course">Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="Artificial Intelligence & Gen-AI">Artificial Intelligence & Gen-AI</option>
+                <option value="Prompt Engineering">Prompt Engineering</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="DevOps & SRE">DevOps & SRE</option>
+                <option value="Software Testing">Software Testing</option>
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="AWS Training">AWS Training</option>
+                <option value="Selenium Automation Training (Java/Python/C#)">Selenium Automation Training</option>
+            </select>
+
+            <label for="location">Location (optional):</label>
+            <select id="location" name="location">
+                <option value="Not Provided">Not Provided</option>
+                <option value="Chrompet">Chrompet</option>
+                <option value="Velachery">Velachery</option>
+            </select>
+
+            <button type="submit" id="submitBtn">Send Syllabus Request</button>
+        </form>
+
+        <div id="result" class="result"></div>
+
+        <div style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 5px;">
+            <strong>📝 Instructions:</strong>
+            <ul style="margin: 10px 0;">
+                <li>Enter your real email address</li>
+                <li>Select a course that has a PDF in <code>public/syllabi/</code></li>
+                <li>Check your email inbox after submission</li>
+                <li>Check browser console (F12) for errors</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('testForm');
+        const resultDiv = document.getElementById('result');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                mobile: document.getElementById('mobile').value,
+                course: document.getElementById('course').value,
+                location: document.getElementById('location').value
+            };
+
+            console.log('Sending data:', formData);
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            resultDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/syllabus-request.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ Success!</strong><br>
+                        ${data.message}<br>
+                        ${data.pdfAttached ? '📎 PDF was attached to the email' : '⚠️ No PDF attached (file not found)'}
+                    `;
+                    form.reset();
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ Error!</strong><br>
+                    ${error.message}<br>
+                    <small>Check browser console for details</small>
+                `;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Syllabus Request';
+                resultDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

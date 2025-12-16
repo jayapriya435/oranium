@@ -1,95 +1,175 @@
-import React, { useState } from 'react';
-const bgImage = require('../images/coding_bgmain.webp');
+import React, { useState, useEffect } from 'react';
+import FormSuccessPopup from './FormSuccessPopup';
+import FormLoader from './FormLoader';
+const bgImage1 = require('../images/carosel_image1.webp');
+const bgImage2 = require('../images/carosel_image2.webp');
+const bgImage3 = require('../images/carosel_image3.webp');
+const bgImage4 = require('../images/carosel_image4.webp');
 
-const StartingPage = () => {
+const StartingPage = ({ onBookDemoClick }) => {
   const [showForm, setShowForm] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
+  const [customCourse, setCustomCourse] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState('');
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupType, setPopupType] = useState('success');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const carouselImages = [bgImage1, bgImage2, bgImage3, bgImage4];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % carouselImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const courseCategories = {
-    'testing-qa': {
-      name: 'Software Testing & QA Automation',
+    'trending-courses': {
+      name: 'Trending Courses',
       courses: [
-        'Manual Testing (Foundations & SDLC)',
-        'Selenium Automation with Java',
-        'Selenium + Cucumber + TestNG Hybrid Framework',
-        'API Automation – Postman & RestAssured',
-        'Mobile App Testing – Appium',
-        'Performance Testing – JMeter',
-        'Cypress End-to-End Automation (JavaScript)',
-        'Playwright Automation with TypeScript',
-        'WebdriverIO with JavaScript',
-        'TestNG, Maven, and Jenkins Integration',
-        'Continuous Testing with GitHub Actions / CI-CD',
-        'Advanced Test Automation Framework Design',
-        'API & Web Service Testing with SOAPUI',
-        'Automation with Python (PyTest & Selenium)'
+        'Artificial Intelligence & Gen-AI',
+        'Prompt Engineering',
+        'Cloud Computing',
+        'DevOps & SRE',
+        'Software Testing',
+        'Data Analytics',
+        'Data Engineering',
+        'Full-Stack Development',
+        'Power Platform / Low-Code Automation',
+        'Data Science',
+        'UI/UX Design'
       ]
     },
-    'fullstack-dev': {
-      name: 'Full Stack Development',
+    'ai-section': {
+      name: 'Artificial Intelligence',
       courses: [
-        'Java Full Stack (Spring Boot + React)',
-        'Python Full Stack (Django + React)',
-        'MERN Stack (MongoDB, Express, React, Node)',
-        'MEAN Stack (MongoDB, Express, Angular, Node)',
-        'React + Node.js Developer Program',
-        'Frontend Development with React & Redux',
-        'Angular Development with TypeScript',
-        'UI/UX Design (Figma + Adobe XD + Design Systems)'
+        'Data Science with Gen-AI Training',
+        'Generative AI Training',
+        'Prompt Engineering Training',
+        'Agentic AI Training',
+        'Machine Learning Training',
+        'Microsoft Copilot Training',
+        'AI in Project Management Training',
+        'AI in Excel Training',
+        'AI Business Analyst Training',
+        'AI Chatbot Development Training'
       ]
     },
-    'cloud-devops': {
-      name: 'Cloud & DevOps',
+    'software-testing': {
+      name: 'Software Testing',
       courses: [
-        'AWS Cloud Practitioner to Solutions Architect',
-        'DevOps with AWS (CI/CD Pipelines + Docker + Kubernetes)',
-        'Azure DevOps & Cloud Administration',
-        'Google Cloud (GCP) – Foundations & Deployment',
-        'Terraform & Infrastructure as Code (IaC)',
-        'Docker & Kubernetes Mastery',
-        'Jenkins for CI/CD Automation',
-        'Ansible for Configuration Management',
-        'AWS EKS & Microservices Deployment'
+        'Selenium Automation Training (Java/Python/C#)',
+        'Cypress Automation Training (JavaScript)',
+        'Playwright Automation Training (TypeScript)',
+        'API Testing Training (Postman + RestAssured)',
+        'Performance Testing Training (JMeter)',
+        'Mobile Automation Training (Appium)'
       ]
     },
-    'data-ai': {
-      name: 'Data Science, AI & Analytics',
+    'cloud-computing': {
+      name: 'Cloud Computing',
       courses: [
-        'Data Science with Python',
-        'Machine Learning using Scikit-learn & TensorFlow',
-        'Deep Learning & Neural Networks',
-        'Artificial Intelligence (AI) Foundations',
-        'Power BI & Data Visualization',
-        'Tableau for Data Analytics',
-        'SQL & Database Management',
-        'Advanced Excel & Business Analytics'
+        'AWS Training',
+        'Azure Training',
+        'GCP Training',
+        'Cloud Certification Training'
       ]
     },
-    'enterprise-security': {
-      name: 'Enterprise, CRM & Security',
+    'devops': {
+      name: 'DevOps',
       courses: [
-        'Cybersecurity & Ethical Hacking',
-        'Network Security & Penetration Testing',
-        'Salesforce Administration & Development',
-        'ServiceNow Administration',
-        'Cloud Security & Compliance (AWS/Azure)'
+        'DevOps Training',
+        'Linux Training',
+        'Git & GitHub Training',
+        'CI/CD Jenkins Training',
+        'Docker Training',
+        'Kubernetes Training',
+        'Terraform Training',
+        'Ansible Training',
+        'DevSecOps Training',
+        'Monitoring & Observability Training'
       ]
     },
-    'career-programs': {
-      name: 'Add-On / Career-Focused Programs',
+    'web-development': {
+      name: 'Web Development',
       courses: [
-        'Automation Framework Design Project',
-        'Resume, Git, and LinkedIn Optimization',
-        'Interview Preparation & Mock Assessment',
-        'Placement Readiness & Real-World Project Labs'
+        'React Training',
+        'MERN Full-Stack Training',
+        'Java Full-Stack Training',
+        'Python Full-Stack Training',
+        'DOT NET Full-Stack Training'
       ]
+    },
+    'programming': {
+      name: 'Programming',
+      courses: [
+        'Java Programming',
+        'Python Programming',
+        'JavaScript Programming',
+        'C Programming',
+        'C++ Programming',
+        'Advanced Python Training',
+        'Python with Django Training',
+        'Python with Flask Training'
+      ]
+    },
+    'data-engineering': {
+      name: 'Data Engineering',
+      courses: [
+        'Data Engineering Training',
+        'Big Data Training',
+        'Cloud Data Engineering Training'
+      ]
+    },
+    'testing-addons': {
+      name: 'Testing Add-ons',
+      courses: [
+        'ISTQB Certification Training',
+        'SQL for Testers',
+        'API Security Testing',
+        'Automation Framework Design Training'
+      ]
+    },
+    'power-platform': {
+      name: 'Power Platform',
+      courses: [
+        'Power Apps Training',
+        'Power Automate Training',
+        'Power BI Training',
+        'Microsoft Copilot Studio Training'
+      ]
+    },
+    'data-analytics': {
+      name: 'Data Analytics',
+      courses: [
+        'Data Analytics Training',
+        'Power BI Training',
+        'Tableau Training',
+        'Excel Advanced Analytics Training'
+      ]
+    },
+    'ui-ux': {
+      name: 'UI/UX Design',
+      courses: [
+        'UI/UX Design Training',
+        'Figma Training',
+        'Adobe XD Training',
+        'Responsive Web Design Training'
+      ]
+    },
+    'others': {
+      name: 'Others',
+      courses: ['Others']
     }
   };
 
   const handleCategoryChange = (e) => {
     setSelectedCategory(e.target.value);
     setSelectedCourse('');
+    setCustomCourse('');
   };
 
   return (
@@ -98,6 +178,7 @@ const StartingPage = () => {
       height: '80vh',
       position: 'relative',
       display: 'flex',
+      marginTop: '0px',
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
@@ -109,23 +190,28 @@ const StartingPage = () => {
         left: 0,
         width: '100%',
         height: '100%',
-        backgroundImage: `url(${bgImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        opacity: 1,
-        filter: 'brightness(0.5)',
+        background: '#000000',
         zIndex: 1
       }}></div>
+      {carouselImages.map((img, index) => (
+        <div key={index} style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          backgroundImage: `url(${img})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          filter: 'brightness(0.5)',
+          zIndex: 2,
+          opacity: currentImageIndex === index ? 1 : 0,
+          transform: currentImageIndex === index ? 'scale(1.1)' : 'scale(1)',
+          transition: 'opacity 1s ease-in-out, transform 5s ease-out'
+        }}></div>
+      ))}
 
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        background: 'rgba(255, 255, 255, 0.2)',
-        zIndex: 2
-      }}></div>
+
 
       <div className="mobile-content" style={{
         position: 'absolute',
@@ -160,7 +246,7 @@ const StartingPage = () => {
         
         <button 
           className="mobile-register-btn"
-          onClick={() => setShowForm(true)}
+          onClick={onBookDemoClick}
           style={{
             display: 'none',
             background: 'linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%)',
@@ -179,12 +265,12 @@ const StartingPage = () => {
             textShadow: '0 1px 2px rgba(0, 0, 0, 0.3)'
           }}
         >
-          Register Now
+          Book Free Demo
         </button>
       </div>
 
       <div className={`starting-form ${!showForm ? 'mobile-hidden' : ''}`} style={{
-        position: 'absolute',
+        position: 'fixed',
         right: '15%',
         top: '50%',
         transform: 'translateY(-50%) perspective(1000px) rotateY(-5deg)',
@@ -228,12 +314,80 @@ const StartingPage = () => {
           fontSize: '1.8rem',
           fontWeight: '700',
           marginBottom: '1rem',
+          marginTop: '2rem',
           textAlign: 'center',
           textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)'
-        }}>Register Now</h3>
+        }}>Book a Free Demo</h3>
         
-        <form style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <input type="text" placeholder="Full Name" style={{
+        <form onSubmit={async (e) => {
+          e.preventDefault();
+          if (isSubmitting) return;
+          
+          const formData = new FormData(e.target);
+          const mobileValue = formData.get('mobile');
+          
+          // Validate mobile number
+          if (mobileValue.length !== 10) {
+            alert('Please enter a valid 10-digit mobile number');
+            return;
+          }
+          
+          const submissionData = {
+            fullName: formData.get('name'),
+            mobile: mobileValue,
+            email: formData.get('email'),
+            location: selectedLocation,
+            category: selectedCategory,
+            course: selectedCategory === 'others' ? customCourse : selectedCourse
+          };
+          
+          setIsSubmitting(true);
+          const startTime = Date.now();
+          
+          try {
+            const response = await fetch('/api/register.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(submissionData)
+            });
+            
+            const result = await response.json();
+            
+            // Ensure minimum 2 seconds have passed
+            const elapsed = Date.now() - startTime;
+            if (elapsed < 2000) {
+              await new Promise(resolve => setTimeout(resolve, 2000 - elapsed));
+            }
+            
+            if (result.success) {
+              setPopupType('success');
+              e.target.reset();
+              setSelectedCategory('');
+              setSelectedCourse('');
+              setCustomCourse('');
+              setSelectedLocation('');
+              setShowForm(false);
+            } else {
+              setPopupType('error');
+            }
+          } catch (error) {
+            const elapsed = Date.now() - startTime;
+            if (elapsed < 2000) {
+              await new Promise(resolve => setTimeout(resolve, 2000 - elapsed));
+            }
+            setPopupType('error');
+          } finally {
+            setIsSubmitting(false);
+            setShowPopup(true);
+          }
+        }} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <input type="text" name="name" placeholder="Full Name" required 
+            onKeyPress={(e) => {
+              if (!/[a-zA-Z\s]/.test(e.key)) e.preventDefault();
+            }}
+            style={{
             padding: '0.4rem 0.6rem', 
             borderRadius: '12px', 
             border: '2px solid rgba(255, 255, 255, 0.4)',
@@ -246,7 +400,14 @@ const StartingPage = () => {
             fontWeight: '600',
             transition: 'all 0.3s ease'
           }} />
-          <input type="tel" placeholder="Mobile Number" style={{
+          <input type="tel" name="mobile" placeholder="Mobile Number" required 
+            onChange={(e) => {
+              const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+              e.target.value = value;
+            }}
+            pattern="[0-9]{10}"
+            title="Please enter exactly 10 digits"
+            style={{
             padding: '0.4rem 0.6rem', 
             borderRadius: '12px', 
             border: '2px solid rgba(255, 255, 255, 0.4)',
@@ -259,7 +420,9 @@ const StartingPage = () => {
             fontWeight: '600',
             transition: 'all 0.3s ease'
           }} />
-          <input type="email" placeholder="Email ID" style={{
+          <input type="email" name="email" placeholder="Email ID" required 
+            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+            style={{
             padding: '0.4rem 0.6rem', 
             borderRadius: '12px', 
             border: '2px solid rgba(255, 255, 255, 0.4)',
@@ -272,6 +435,30 @@ const StartingPage = () => {
             fontWeight: '600',
             transition: 'all 0.3s ease'
           }} />
+          <select 
+            value={selectedLocation}
+            onChange={(e) => setSelectedLocation(e.target.value)}
+            className="custom-select"
+            required
+            style={{
+              padding: '0.4rem 0.6rem', 
+              borderRadius: '12px', 
+              border: '2px solid rgba(255, 255, 255, 0.4)',
+              background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 50%, rgba(255, 255, 255, 0.85) 100%)', 
+              backdropFilter: 'blur(15px)', 
+              fontSize: '0.9rem',
+              color: '#1a365d', 
+              outline: 'none', 
+              boxShadow: 'inset 2px 2px 6px rgba(0, 0, 0, 0.1), inset -2px -2px 6px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 49, 93, 0.15)', 
+              fontWeight: '600', 
+              transition: 'all 0.3s ease',
+              cursor: 'pointer'
+            }}>
+            <option value="">Preferred Location</option>
+            <option value="Chrompet">Chrompet</option>
+            <option value="Velachery">Velachery</option>
+            <option value="Online">Online</option>
+          </select>
           <select 
             value={selectedCategory}
             onChange={handleCategoryChange}
@@ -295,45 +482,85 @@ const StartingPage = () => {
               <option key={key} value={key}>{category.name}</option>
             ))}
           </select>
-          <select 
-            value={selectedCourse}
-            onChange={(e) => setSelectedCourse(e.target.value)}
-            disabled={!selectedCategory}
-            className="custom-select"
-            style={{
-              padding: '0.4rem 0.6rem', 
-              borderRadius: '12px', 
-              border: '2px solid rgba(255, 255, 255, 0.4)',
-              background: selectedCategory 
-                ? 'linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 50%, rgba(255, 255, 255, 0.85) 100%)' 
-                : 'linear-gradient(145deg, rgba(200, 200, 200, 0.7) 0%, rgba(220, 220, 220, 0.6) 50%, rgba(200, 200, 200, 0.5) 100%)', 
-              backdropFilter: 'blur(15px)', 
-              fontSize: '0.9rem',
-              color: selectedCategory ? '#1a365d' : '#64748b', 
-              outline: 'none', 
-              boxShadow: selectedCategory 
-                ? 'inset 2px 2px 6px rgba(0, 0, 0, 0.1), inset -2px -2px 6px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 49, 93, 0.15)' 
-                : 'inset 1px 1px 3px rgba(0, 0, 0, 0.05), inset -1px -1px 3px rgba(255, 255, 255, 0.4)', 
-              fontWeight: '600', 
-              transition: 'all 0.3s ease',
-              cursor: selectedCategory ? 'pointer' : 'not-allowed',
-              opacity: selectedCategory ? 1 : 0.7
-            }}>
-            <option value="">Select Specific Course</option>
-            {selectedCategory && courseCategories[selectedCategory].courses.map((course, index) => (
-              <option key={index} value={course}>{course}</option>
-            ))}
-          </select>
-          <button type="submit" style={{
-            background: 'linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%)',
-            color: 'white', border: '2px solid rgba(255,255,255,0.2)', padding: '0.7rem 1.5rem',
-            borderRadius: '20px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: '600',
-            boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)',
-            marginTop: '0.5rem', textShadow: '0 1px 2px rgba(0, 0, 0, 0.3)',
+          {selectedCategory === 'others' ? (
+            <input 
+              type="text" 
+              placeholder="Please specify your course" 
+              value={customCourse} 
+              onChange={(e) => setCustomCourse(e.target.value)} 
+              required
+              style={{
+                padding: '0.4rem 0.6rem', 
+                borderRadius: '12px', 
+                border: '2px solid rgba(255, 255, 255, 0.4)',
+                background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 50%, rgba(255, 255, 255, 0.85) 100%)', 
+                backdropFilter: 'blur(15px)', 
+                fontSize: '0.9rem',
+                color: '#1a365d', 
+                outline: 'none', 
+                boxShadow: 'inset 2px 2px 6px rgba(0, 0, 0, 0.1), inset -2px -2px 6px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 49, 93, 0.15)', 
+                fontWeight: '600',
+                transition: 'all 0.3s ease'
+              }} 
+            />
+          ) : (
+            <select 
+              value={selectedCourse}
+              onChange={(e) => {
+                setSelectedCourse(e.target.value);
+                setCustomCourse('');
+              }}
+              disabled={!selectedCategory}
+              className="custom-select"
+              required
+              style={{
+                padding: '0.4rem 0.6rem', 
+                borderRadius: '12px', 
+                border: '2px solid rgba(255, 255, 255, 0.4)',
+                background: selectedCategory 
+                  ? 'linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 50%, rgba(255, 255, 255, 0.85) 100%)' 
+                  : 'linear-gradient(145deg, rgba(200, 200, 200, 0.7) 0%, rgba(220, 220, 220, 0.6) 50%, rgba(200, 200, 200, 0.5) 100%)', 
+                backdropFilter: 'blur(15px)', 
+                fontSize: '0.9rem',
+                color: selectedCategory ? '#1a365d' : '#64748b', 
+                outline: 'none', 
+                boxShadow: selectedCategory 
+                  ? 'inset 2px 2px 6px rgba(0, 0, 0, 0.1), inset -2px -2px 6px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 49, 93, 0.15)' 
+                  : 'inset 1px 1px 3px rgba(0, 0, 0, 0.05), inset -1px -1px 3px rgba(255, 255, 255, 0.4)', 
+                fontWeight: '600', 
+                transition: 'all 0.3s ease',
+                cursor: selectedCategory ? 'pointer' : 'not-allowed',
+                opacity: selectedCategory ? 1 : 0.7
+              }}>
+              <option value="">Select Specific Course</option>
+              {selectedCategory && courseCategories[selectedCategory].courses.map((course, index) => (
+                <option key={index} value={course}>{course}</option>
+              ))}
+            </select>
+          )}
 
-          }}>Register Now</button>
+          <button type="submit" disabled={isSubmitting} style={{
+            background: 'linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%)',
+            color: 'white', 
+            border: '2px solid rgba(255,255,255,0.2)', 
+            padding: '0.7rem 1.5rem',
+            borderRadius: '20px', 
+            cursor: isSubmitting ? 'not-allowed' : 'pointer', 
+            fontSize: '0.9rem', 
+            fontWeight: '600',
+            boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)',
+            marginTop: '0.5rem', 
+            textShadow: '0 1px 2px rgba(0, 0, 0, 0.3)',
+            opacity: isSubmitting ? 0.7 : 1
+          }}>{isSubmitting ? 'Submitting...' : 'Submit'}</button>
         </form>
       </div>
+
+      <FormSuccessPopup 
+        isOpen={showPopup}
+        onClose={() => setShowPopup(false)}
+        type={popupType}
+      />
 
       <style>
         {`
@@ -380,29 +607,54 @@ const StartingPage = () => {
             0%, 50% { opacity: 1; }
             25%, 75% { opacity: 0.3; }
           }
+          @media (max-width: 1024px) {
+            #home {
+              padding: 3rem 2rem !important;
+            }
+            .starting-form {
+              max-width: 450px !important;
+            }
+          }
           @media (max-width: 768px) {
             #home {
               height: auto !important;
               min-height: 100vh !important;
               flex-direction: column !important;
-              padding: 2rem 1rem !important;
+              padding: 2rem 1rem 3rem !important;
+              width: 100% !important;
+              margin-bottom: 0 !important;
             }
+          @media (max-width: 480px) {
+            .mobile-content h1 {
+              font-size: 2rem !important;
+            }
+            .mobile-content p {
+              font-size: 1rem !important;
+            }
+            .starting-form {
+              padding: 1.2rem !important;
+            }
+          }
             .mobile-content {
               position: relative !important;
               left: auto !important;
               top: auto !important;
               transform: none !important;
               max-width: 100% !important;
-              text-align: center !important;
+              width: 100% !important;
               margin-bottom: 2rem !important;
+              padding: 0 1rem !important;
+              box-sizing: border-box !important;
             }
             .mobile-content h1 {
               font-size: 2.5rem !important;
               white-space: normal !important;
+              text-align: center !important;
             }
             .mobile-content p {
               font-size: 1.1rem !important;
               max-width: 100% !important;
+              text-align: left !important;
             }
             .mobile-register-btn {
               display: block !important;
@@ -412,10 +664,11 @@ const StartingPage = () => {
               right: auto !important;
               top: auto !important;
               transform: none !important;
-              width: 100% !important;
+              width: calc(100% - 2rem) !important;
               max-width: 400px !important;
               margin: 2rem auto 0 !important;
               padding: 1.5rem !important;
+              box-sizing: border-box !important;
             }
             .starting-form.mobile-hidden {
               display: none !important;
@@ -426,6 +679,9 @@ const StartingPage = () => {
             .close-form-btn:hover {
               background: rgba(255, 255, 255, 0.3) !important;
               transform: scale(1.1) !important;
+            }
+            .close-form-btn:focus {
+              outline: none !important;
             }
             .starting-form h3 {
               font-size: 1.5rem !important;
@@ -441,6 +697,7 @@ const StartingPage = () => {
           }
         `}
       </style>
+      <FormLoader isLoading={isSubmitting} />
     </section>
   );
 };

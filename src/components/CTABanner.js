@@ -1,11 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import ctaBannerImage from '../images/cta_banner.webp';
 
-const CTABanner = () => {
+const CTABanner = ({ onCareerGuidanceClick }) => {
   const [scrollY, setScrollY] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [formData, setFormData] = useState({ name: '', contact: '', course: '' });
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -28,18 +26,6 @@ const CTABanner = () => {
       observer.disconnect();
     };
   }, []);
-
-  useEffect(() => {
-    if (showModal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [showModal]);
 
   return (
     <section ref={sectionRef} style={{
@@ -71,9 +57,14 @@ const CTABanner = () => {
                 0%, 100% { transform: translateY(0px); }
                 50% { transform: translateY(-15px); }
               }
+              @media (max-width: 1024px) {
+                section {
+                  padding: 3rem 1.5rem !important;
+                }
+              }
               @media (max-width: 768px) {
                 section {
-                  padding: 2rem 0.5rem !important;
+                  padding: 2rem 1rem !important;
                 }
                 .cta-content {
                   flex-direction: column !important;
@@ -92,7 +83,8 @@ const CTABanner = () => {
                   display: none !important;
                 }
                 .cta-content h2 {
-                  font-size: 1.3rem !important;
+                  font-size: 2rem !important;
+                  text-align: left !important;
                   line-height: 1.2 !important;
                   margin-bottom: 1rem !important;
                 }
@@ -115,6 +107,16 @@ const CTABanner = () => {
                 .mobile-text {
                   display: inline !important;
                 }
+              }
+              @media (max-width: 480px) {
+                section {
+                  padding: 1.5rem 0.5rem !important;
+                }
+                .cta-content h2 {
+                  font-size: 1.6rem !important;
+                }
+                .cta-content button {
+
               }
             `}
           </style>
@@ -206,142 +208,13 @@ const CTABanner = () => {
             }} onMouseLeave={(e) => {
               e.target.style.transform = 'scale(1)';
               e.target.style.filter = 'brightness(1)';
-            }}>Join Now</button>
-            <button style={{
-              background: 'linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa726 100%)',
-              color: 'white',
-              border: '2px solid rgba(255,255,255,0.2)',
-              padding: '1rem 2rem',
-              borderRadius: '25px',
-              cursor: 'pointer',
-              fontSize: '1rem',
-              fontWeight: '600',
-              boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)',
-              transition: 'all 0.3s ease'
-            }} onMouseEnter={(e) => {
-              e.target.style.transform = 'scale(1.05)';
-              e.target.style.filter = 'brightness(1.1)';
-            }} onMouseLeave={(e) => {
-              e.target.style.transform = 'scale(1)';
-              e.target.style.filter = 'brightness(1)';
-            }} onClick={() => setShowModal(true)}>
+            }} onClick={onCareerGuidanceClick}>
               <span className="desktop-text">Get Free Career Guidance</span>
               <span className="mobile-text" style={{display: 'none'}}>Guidance</span>
             </button>
           </div>
         </div>
       </div>
-      
-      {showModal && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 1000
-        }}>
-          <div style={{
-            backgroundColor: 'white',
-            padding: '2rem',
-            borderRadius: '15px',
-            width: '400px',
-            maxWidth: '90%',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.3)'
-          }}>
-            <h3 style={{ marginBottom: '1.5rem', color: '#00315d', textAlign: 'center' }}>Get Free Career Guidance</h3>
-            <form onSubmit={(e) => { e.preventDefault(); setShowModal(false); alert('Thank you! Our counselor will contact you soon.'); }}>
-              <input
-                type="text"
-                placeholder="Full Name"
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                style={{
-                  width: '100%',
-                  padding: '0.8rem',
-                  marginBottom: '1rem',
-                  border: '2px solid #e5e7eb',
-                  borderRadius: '8px',
-                  fontSize: '1rem'
-                }}
-                required
-              />
-              <input
-                type="text"
-                placeholder="Email / Mobile"
-                value={formData.contact}
-                onChange={(e) => setFormData({...formData, contact: e.target.value})}
-                style={{
-                  width: '100%',
-                  padding: '0.8rem',
-                  marginBottom: '1rem',
-                  border: '2px solid #e5e7eb',
-                  borderRadius: '8px',
-                  fontSize: '1rem'
-                }}
-                required
-              />
-              <select
-                value={formData.course}
-                onChange={(e) => setFormData({...formData, course: e.target.value})}
-                style={{
-                  width: '100%',
-                  padding: '0.8rem',
-                  marginBottom: '1.5rem',
-                  border: '2px solid #e5e7eb',
-                  borderRadius: '8px',
-                  fontSize: '1rem'
-                }}
-                required
-              >
-                <option value="">Select Preferred Course</option>
-                <option value="selenium">Selenium Automation</option>
-                <option value="fullstack">Full Stack Development</option>
-                <option value="react-node">React + Node.js</option>
-                <option value="data-science">Data Science with Python</option>
-                <option value="machine-learning">Machine Learning</option>
-                <option value="cybersecurity">Cybersecurity</option>
-                <option value="cloud-computing">Cloud Computing</option>
-              </select>
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  style={{
-                    flex: 1,
-                    padding: '0.8rem',
-                    border: '2px solid #e5e7eb',
-                    borderRadius: '8px',
-                    backgroundColor: 'white',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  style={{
-                    flex: 1,
-                    padding: '0.8rem',
-                    border: 'none',
-                    borderRadius: '8px',
-                    backgroundColor: '#00315d',
-                    color: 'white',
-                    cursor: 'pointer',
-                    fontWeight: '600'
-                  }}
-                >
-                  Submit
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

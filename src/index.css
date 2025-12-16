@@ -7,13 +7,400 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
 * {
   font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+}
+
+*, *:focus {
+  outline: none !important;
+}
+
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+input:focus, button:focus, a:focus, div:focus {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+.subcourse-item.selected-course {
+  background: rgba(59, 130, 246, 0.12) !important;
+  border: 1.5px solid #3b82f6 !important;
+  color: #00315d !important;
+  font-weight: 700 !important;
+}
+
+html {
+  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Ensure all page content starts after sticky header */
+.page-content-wrapper {
+  padding-top: 0;
+}
+
+/* Header sticky positioning with proper stacking */
+.header-sticky-wrapper {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 9999 !important;
+  background: white;
+}
+
+/* Link Styles */
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.oranium-nav-link {
+  position: relative;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+
+.oranium-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #00315d;
+  transition: width 0.5s ease;
+}
+
+.oranium-nav-link:hover::after,
+.oranium-nav-link.active::after {
+  width: 100%;
+}
+
+a:hover {
+  color: #3498db !important;
+}
+
+/* Button Styles */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Select Dropdown Styles */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a365d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1.2em;
+  padding-right: 2.5rem !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+select:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+select:hover, select:focus {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select:disabled {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  cursor: not-allowed;
+}
+
+select {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+select:focus {
+  position: relative;
+  z-index: 1000;
+}
+
+select option {
+  padding: 0.25rem 0.5rem;
+  line-height: 1.1;
+  max-height: 24px;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+select option, select option[value=""] {
+  background: white !important;
+  color: #1a365d !important;
+}
+
+select option:hover {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+select option:checked, select option[selected] {
+  background: #00315d !important;
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+/* Animations */
+@keyframes floatingLine {
+  0% {
+    transform: translateX(-100px) translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  40% {
+    transform: translateX(50px) translateY(-30px) rotate(5deg);
+  }
+  60% {
+    transform: translateX(-20px) translateY(20px) rotate(-3deg);
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(100px) translateY(-10px) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Image Performance Optimizations */
+img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.logo-item {
+  transform: translateZ(0);
+  will-change: transform;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.person-logo {
+  will-change: transform;
+  image-rendering: auto;
+  transform: translateZ(0);
+}
+
+* {
+  transform: translateZ(0);
+}
+
+/* Hide Scrollbars */
+html, body {
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fixed Elements Z-Index */
+.floating-social-container,
+.chatbot-container,
+#tawkchat-minified-box {
+  position: fixed !important;
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 9998 !important;
+  isolation: isolate !important;
+}
+
+.floating-social-container *,
+.chatbot-container *,
+#tawkchat-minified-box * {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: inherit !important;
+}
+
+.chatbot-modal {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+  isolation: isolate !important;
+}
+
+.floating-social-container {
+  left: 30px !important;
+}
+
+.floating-social-container,
+#tawkchat-container,
+#tawkchat-minified-box {
+  position: fixed !important;
+  bottom: 30px !important;
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 9998 !important;
+}
+
+#tawkchat-container,
+#tawkchat-minified-box {
+  right: 30px !important;
+}
+
+.social-icons {
+  z-index: 9998 !important;
+}
+
+/* Completely hide ALL Tawk attention grabber elements */
+div[id*="tawk-bubble"],
+div[class*="tawk-bubble"],
+[class*="tawk-notification"],
+[id*="tawk-notification"],
+[class*="tawk-attention"],
+[id*="tawk-attention"],
+.tawk-message-bubble,
+.tawk-attention-grabber,
+#tawkchat-container > div:not(#tawkchat-minified-box),
+#tawkchat-status-text-container,
+div[style*="tawkId"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+}
+
+/* Target Tawk widget elements more specifically */
+#tawkchat-container iframe:not([id*="minified"]),
+iframe[src*="embed.tawk.to"]:not([src*="min"]) {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Force hide any Tawk iframe that's not the main button */
+iframe[title*="chat"]:not([title*="button"]),
+iframe[src*="tawk"]:not([src*="min"]) {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Hide all child elements of Tawk container except the minified button */
+#tawkchat-container > *:not(#tawkchat-minified-box):not(iframe[id*="minified"]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Only show the main chat button */
+#tawkchat-minified-box,
+#tawkchat-minified-box * {
+  display: block !important;
+  visibility: visible !important;
+  z-index: 9998 !important;
+}
+
+/* Ensure chat widget stays below modals and dropdowns */
+#tawkchat-container,
+#tawkchat-container iframe,
+#tawkchat-minified-box,
+#tawkchat-minified-box iframe {
+  z-index: 9998 !important;
+  isolation: isolate !important;
+}
+
+/* Dropdowns should appear above chat widget - CRITICAL FIX */
+select,
+.custom-select,
+[role="listbox"],
+[role="combobox"],
+select:focus,
+select:active,
+.modal select,
+form select,
+.form-group select {
+  z-index: 99999 !important;
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+/* Modal forms should be above everything */
+.modal,
+.modal-content,
+.modal-overlay {
+  z-index: 100000 !important;
+  isolation: isolate !important;
+}
+
+/* Prevent any fixed/absolute element from interfering with dropdowns */
+div[id*="tawk"]:not(#tawkchat-minified-box):not(#tawkchat-container) {
+  z-index: 9998 !important;
 }

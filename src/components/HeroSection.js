@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import codingBg from '../images/coding_bg.webp';
 
-const HeroSection = () => {
+const HeroSection = ({ onExploreCourses, onBookDemoClick }) => {
   const [scrollY, setScrollY] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -12,7 +12,8 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="hero-section" style={{
+    <>
+      <section className="hero-section" style={{
       background: 'linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 30%, #ddeeff 60%, #f5f9ff 100%)',
       width: '100vw',
       minHeight: '60vh',
@@ -114,20 +115,38 @@ const HeroSection = () => {
             50% { transform: translateY(-40px) rotate(-5deg) scale(1.05); }
             75% { transform: translateY(-20px) rotate(5deg) scale(1.1); }
           }
+          @media (max-width: 1024px) {
+            .hero-content {
+              padding: 3rem 2rem !important;
+            }
+            .hero-image {
+              width: 45% !important;
+            }
+          }
           @media (max-width: 768px) {
             .hero-section {
               flex-direction: column !important;
               min-height: 50vh !important;
-              padding: 1rem !important;
+              padding: 2rem 1rem !important;
               background: linear-gradient(rgba(240,248,255,0.2), rgba(240,248,255,0.2)), url('../images/coding_bg.webp') !important;
               background-size: cover !important;
               background-position: center !important;
               background-repeat: no-repeat !important;
             }
+          @media (max-width: 480px) {
+            .hero-title {
+              font-size: 2rem !important;
+            }
+            .hero-subtitle {
+              font-size: 1rem !important;
+            }
+            .hero-section {
+              padding: 1.5rem 1rem !important;
+            }
+          }
             .hero-content {
               width: 100% !important;
               padding: 1rem !important;
-              text-align: center !important;
               min-height: auto !important;
               position: relative !important;
               z-index: 2 !important;
@@ -135,14 +154,23 @@ const HeroSection = () => {
             .hero-title {
               font-size: 2.5rem !important;
               margin-bottom: 1.5rem !important;
+              text-align: center !important;
             }
             .hero-subtitle {
               font-size: 1.1rem !important;
               margin-bottom: 2rem !important;
+              text-align: left !important;
             }
             .hero-buttons {
               flex-direction: column !important;
               gap: 1rem !important;
+              align-items: center !important;
+            }
+            .hero-buttons button {
+              width: 180px !important;
+              padding: 0.9rem 1.5rem !important;
+              font-size: 0.95rem !important;
+              white-space: nowrap !important;
             }
             .hero-image {
               display: none !important;
@@ -189,7 +217,7 @@ const HeroSection = () => {
           gap: '1.5rem',
           animation: 'fadeInLeft 1s ease-out 0.6s both'
         }}>
-            <button style={{
+            <button onClick={onExploreCourses} style={{
               background: 'linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%)',
               color: 'white',
               border: '2px solid rgba(255,255,255,0.2)',
@@ -209,7 +237,7 @@ const HeroSection = () => {
               e.target.style.filter = 'brightness(1)';
               e.target.style.boxShadow = 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)';
             }}>Explore Courses</button>
-            <button style={{
+            <button onClick={onBookDemoClick} style={{
               background: 'linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffad5a 100%)',
               color: 'white',
               border: '2px solid rgba(255,255,255,0.2)',
@@ -231,7 +259,7 @@ const HeroSection = () => {
               e.target.style.transform = 'scale(1) translateY(0px)';
               e.target.style.boxShadow = 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2), 0 8px 16px rgba(255,107,53,0.3)';
               e.target.style.background = 'linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffad5a 100%)';
-            }}>Book Free Demo</button>
+            }}>Book a Free Demo</button>
           </div>
         </div>
         
@@ -277,7 +305,8 @@ const HeroSection = () => {
             }}></div>
           </div>
         </div>
-    </section>
+      </section>
+    </>
   );
 };
 

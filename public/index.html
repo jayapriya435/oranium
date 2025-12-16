@@ -7,40 +7,380 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Oranium Tech - Professional IT Training & Career Development Platform"
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Oranium Tech</title>
+    <style>
+      html, body, #root {
+        height: 100%;
+        overflow-x: hidden;
+      }
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+      /* Call Button Styles */
+      #call-button {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #00c853, #4caf50);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(0, 200, 83, 0.4), 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 2px 8px rgba(255, 255, 255, 0.3);
+        z-index: 9999999999 !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: floatUpDown 3s ease-in-out infinite;
+        perspective: 1000px;
+        transform-style: preserve-3d;
+      }
+
+      #call-button:hover {
+        transform: scale(1.15) rotateY(10deg) translateZ(10px);
+        box-shadow: 0 15px 40px rgba(0, 200, 83, 0.6), 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 3px 12px rgba(255, 255, 255, 0.4), 0 0 30px rgba(0, 200, 83, 0.3);
+        background: linear-gradient(135deg, #00e676, #4caf50, #66bb6a);
+      }
+
+      #call-button:active {
+        transform: scale(1.05) rotateY(5deg) translateZ(5px);
+        box-shadow: 0 8px 20px rgba(0, 200, 83, 0.5), 0 4px 10px rgba(0, 0, 0, 0.25), inset 0 2px 6px rgba(255, 255, 255, 0.2);
+      }
+
+      #call-button svg {
+        width: 30px;
+        height: 30px;
+        fill: white;
+        transition: fill 0.3s ease;
+      }
+
+      @keyframes floatUpDown {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-6px); }
+      }
+
+      /* Tawk Chat Positioning */
+      #tawkchat-container {
+        position: fixed !important;
+        bottom: 100px !important;
+        right: 25px !important;
+        z-index: 9999999999 !important;
+      }
+
+      #tawkchat-minified-box {
+        position: fixed !important;
+        bottom: 25px !important;
+        right: 25px !important;
+        z-index: 9999999999 !important;
+      }
+
+      #tawkchat-container iframe {
+        width: 320px !important;
+        height: 450px !important;
+        max-width: 320px !important;
+        max-height: 450px !important;
+      }
+
+      .tawk-chat {
+        width: 320px !important;
+        height: 450px !important;
+        max-width: 320px !important;
+        max-height: 450px !important;
+      }
+
+      #tawkchat-minified-box {
+        background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa726 100%) !important;
+        border: 3px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 50% !important;
+        width: 60px !important;
+        height: 60px !important;
+        animation: tawkFloat 3s ease-in-out infinite !important;
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4) !important;
+      }
+
+      @media (max-width: 768px) {
+        #tawkchat-minified-box {
+          width: 40px !important;
+          height: 40px !important;
+        }
+      }
+
+      #tawk-close-btn {
+        position: fixed;
+        bottom: 85px;
+        right: 25px;
+        width: 35px;
+        height: 35px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid #ff6b35;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 99999999999;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff6b35;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      #tawk-close-btn:hover {
+        background: #ff6b35;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      @keyframes tawkFloat {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-10px) scale(1.02); }
+      }
+
+      /* Location Modal Styles */
+      #location-modal {
+        position: fixed;
+        bottom: 90px;
+        left: 25px;
+        display: none;
+        z-index: 99999999999;
+      }
+
+      #location-popup {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+        backdrop-filter: blur(25px);
+        border-radius: 18px;
+        padding: 1.2rem;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25), 0 10px 25px rgba(0, 200, 83, 0.15), inset 0 2px 10px rgba(255, 255, 255, 0.4);
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        text-align: center;
+        min-width: 220px;
+        position: relative;
+        transform: perspective(1000px) rotateX(-8deg) rotateY(2deg) translateZ(15px);
+        animation: popupSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform-style: preserve-3d;
+      }
+
+      @keyframes popupSlide {
+        0% {
+          opacity: 0;
+          transform: perspective(1000px) rotateX(-25deg) rotateY(-10deg) translateZ(-30px) scale(0.7);
+        }
+        60% {
+          transform: perspective(1000px) rotateX(-5deg) rotateY(3deg) translateZ(20px) scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          transform: perspective(1000px) rotateX(-8deg) rotateY(2deg) translateZ(15px) scale(1);
+        }
+      }
+
+      #location-popup h3 {
+        color: #00315d;
+        margin-bottom: 0.8rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .location-btn {
+        display: block;
+        width: 100%;
+        padding: 0.6rem;
+        margin: 0.3rem 0;
+        background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa726 100%);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        transform: perspective(500px) rotateX(2deg);
+      }
+
+      .location-btn:hover {
+        transform: perspective(500px) rotateX(-2deg) translateY(-3px) scale(1.03);
+        box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(255, 107, 53, 0.3);
+        background: linear-gradient(135deg, #ff8c42 0%, #ffa726 50%, #ffb74d 100%);
+      }
+
+      .popup-close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: #666;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .popup-close:hover {
+        background: white;
+        transform: scale(1.1) rotate(90deg);
+        color: #333;
+      }
+
+      @media (min-width: 1024px) {
+        #tawkchat-container {
+          bottom: 100px !important;
+          right: 25px !important;
+        }
+        #tawkchat-container iframe {
+          width: 320px !important;
+          height: 450px !important;
+          max-width: 320px !important;
+          max-height: 450px !important;
+        }
+        .tawk-chat {
+          width: 320px !important;
+          height: 450px !important;
+          max-width: 320px !important;
+          max-height: 450px !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        #call-button {
+          width: 50px !important;
+          height: 50px !important;
+          bottom: 15px !important;
+          left: 15px !important;
+        }
+        #call-button svg {
+          width: 24px !important;
+          height: 24px !important;
+        }
+        #tawkchat-minified-box {
+          width: 40px !important;
+          height: 40px !important;
+          bottom: 15px !important;
+          right: 15px !important;
+        }
+        #tawkchat-container iframe {
+          width: 300px !important;
+          height: 400px !important;
+          max-width: 300px !important;
+          max-height: 400px !important;
+        }
+        .tawk-chat {
+          width: 300px !important;
+          height: 400px !important;
+          max-width: 300px !important;
+          max-height: 400px !important;
+        }
+        #location-modal {
+          bottom: 70px !important;
+          left: 15px !important;
+        }
+        #location-popup {
+          padding: 1rem !important;
+          min-width: 180px !important;
+        }
+        .location-btn {
+          padding: 0.5rem !important;
+          font-size: 0.8rem !important;
+        }
+      }
+    </style>
+    
+    <!-- Tawk.to Chat Widget -->
+    <script type="text/javascript">
+      var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+      (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/68f5da05f6f81d194f78146d/1j805n9kk';
+        s1.charset='UTF-8';
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+      })();
+    </script>
+
+    <!-- Prevent Title Changes and Scroll Restoration -->
+    <script>
+      const originalTitle = document.title;
+      const observer = new MutationObserver(() => {
+        if (document.title !== originalTitle) {
+          document.title = originalTitle;
+        }
+      });
+      observer.observe(document.querySelector('title'), { childList: true });
+      
+      Object.defineProperty(document, 'title', {
+        get: () => originalTitle,
+        set: () => {}
+      });
+
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <!-- Call Button with Location Modal -->
+    <button id="call-button" onclick="showLocationModal()" title="Call Us" aria-label="Call Us">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1v3.61a1 1 0 01-.91 1A19.91 19.91 0 012 4.92a1 1 0 011-1H6.6a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.24 1.01l-2.31 2.3z"/>
+      </svg>
+    </button>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <!-- Location Selection Modal -->
+    <div id="location-modal">
+      <div id="location-popup">
+        <button class="popup-close" onclick="hideLocationModal()">×</button>
+        <h3>Select Location to Call</h3>
+        <button class="location-btn" onclick="callLocation('velachery')">Velachery</button>
+        <button class="location-btn" onclick="callLocation('chrompet')">Chrompet</button>
+      </div>
+    </div>
+
+    <script>
+      function showLocationModal() {
+        document.getElementById('location-modal').style.display = 'flex';
+      }
+
+      function hideLocationModal() {
+        document.getElementById('location-modal').style.display = 'none';
+      }
+
+      function callLocation(location) {
+        let phoneNumber;
+        if (location === 'velachery') {
+          phoneNumber = '+917305277748';
+        } else if (location === 'chrompet') {
+          phoneNumber = '+917305343555';
+        }
+        window.location.href = 'tel:' + phoneNumber;
+        hideLocationModal();
+      }
+
+      document.addEventListener('click', function(event) {
+        const modal = document.getElementById('location-modal');
+        if (event.target === modal) {
+          hideLocationModal();
+        }
+      });
+    </script>
   </body>
 </html>

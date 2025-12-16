@@ -93,6 +93,14 @@ const WhyChooseUs = () => {
                 transform: translateY(0);
               }
             }
+            @media (max-width: 1024px) {
+              .why-choose-section {
+                padding: 4rem 2rem !important;
+              }
+              .why-choose-content {
+                gap: 2rem !important;
+              }
+            }
             @media (max-width: 768px) {
               .why-choose-section {
                 background: #f0f8ff !important;
@@ -102,6 +110,18 @@ const WhyChooseUs = () => {
                 padding: 6rem 1rem 2rem !important;
                 margin-top: 3rem !important;
               }
+            @media (max-width: 480px) {
+              .why-choose-heading {
+                font-size: 1.3rem !important;
+              }
+              .why-choose-content {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+              }
+              .why-choose-item {
+                padding: 0.8rem !important;
+              }
+            }
               .why-choose-heading {
                 text-align: center !important;
                 justify-content: center !important;

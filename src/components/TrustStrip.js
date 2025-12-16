@@ -151,6 +151,26 @@ const TrustStrip = () => {
         </div>
         <style>
           {`
+            @media (max-width: 1024px) {
+              .trust-content {
+                gap: 2rem !important;
+              }
+              .trust-content h3 {
+                font-size: 1.2rem !important;
+              }
+              .trust-content p {
+                font-size: 0.9rem !important;
+              }
+              .trust-content img {
+                width: 50px !important;
+                height: 50px !important;
+              }
+              .trust-content > div:nth-child(3) img {
+                width: 70px !important;
+                height: 70px !important;
+              }
+            }
+
             @media (max-width: 768px) {
               .trust-content {
                 flex-direction: column !important;
@@ -162,11 +182,11 @@ const TrustStrip = () => {
                 min-width: 0 !important;
               }
               .trust-content h3 {
-                font-size: 1rem !important;
+                font-size: 1.5rem !important;
                 white-space: nowrap !important;
               }
               .trust-content p {
-                font-size: 0.7rem !important;
+                font-size: 0.95rem !important;
                 white-space: nowrap !important;
               }
               .trust-content > div:nth-child(2),
@@ -174,12 +194,33 @@ const TrustStrip = () => {
                 display: none !important;
               }
               .trust-content img {
-                width: 40px !important;
-                height: 40px !important;
+                width: 55px !important;
+                height: 55px !important;
               }
               .trust-content > div:nth-child(3) img {
-                width: 60px !important;
-                height: 60px !important;
+                width: 75px !important;
+                height: 75px !important;
+              }
+            }
+
+            @media (max-width: 480px) {
+              .trust-content {
+                gap: 0.8rem !important;
+                padding: 1rem 0.5rem !important;
+              }
+              .trust-content h3 {
+                font-size: 1.3rem !important;
+              }
+              .trust-content p {
+                font-size: 0.85rem !important;
+              }
+              .trust-content img {
+                width: 50px !important;
+                height: 50px !important;
+              }
+              .trust-content > div:nth-child(3) img {
+                width: 65px !important;
+                height: 65px !important;
               }
             }
           `}
