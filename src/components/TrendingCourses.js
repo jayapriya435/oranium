@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 
-const TrendingCourses = () => {
+const TrendingCourses = ({ onCourseSelect, onEnrollClick }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
   const scrollRef = useRef(null);
   const sectionRef = useRef(null);
   const lastScrollTime = useRef(0);
@@ -20,30 +22,50 @@ const TrendingCourses = () => {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  // Touch swipe handlers for mobile - improved like Testimonials
+  const handleTouchStart = (e) => {
+    setTouchStart(e.targetTouches[0].clientX);
+    setTouchEnd(0);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+    
+    if (isLeftSwipe && currentIndex < courses.length - 1) {
+      setCurrentIndex(prev => prev + 1);
+    }
+    if (isRightSwipe && currentIndex > 0) {
+      setCurrentIndex(prev => prev - 1);
+    }
+    
+    setTouchStart(0);
+    setTouchEnd(0);
+  };
   
   const courses = [
-    { title: 'Selenium Automation', description: 'Master web automation testing using Selenium with real-time frameworks and advanced testing strategies.' },
-    { title: 'Full Stack Development', description: 'Build end-to-end web applications using modern frontend and backend technologies.' },
-    { title: 'React + Node.js', description: 'Develop fast, scalable web apps with the powerful React and Node.js ecosystem.' },
-    { title: 'Data Science with Python', description: 'Gain hands-on expertise in analytics, machine learning, and visualization using Python libraries.' },
-    { title: 'Machine Learning', description: 'Learn AI, predictive modeling, and deep learning with real-world projects and industry datasets.' },
-    { title: 'Cybersecurity', description: 'Master ethical hacking, network defense, and cybersecurity practices to protect digital systems from modern threats.' },
-    { title: 'Cloud Computing', description: 'Learn AWS, Azure, and Google Cloud platforms through live projects and certification-oriented training.' }
+    { title: 'Artificial Intelligence & Gen-AI', description: 'Master AI and Generative AI with hands-on projects in machine learning, deep learning, and LLMs.' },
+    { title: 'Software Testing', description: 'Master web automation testing using Selenium with real-time frameworks and advanced testing strategies.' },
+    { title: 'Full-Stack Development', description: 'Build end-to-end web applications using modern frontend and backend technologies.' },
+    { title: 'Cloud Computing', description: 'Learn AWS, Azure, and Google Cloud platforms through live projects and certification-oriented training.' },
+    { title: 'DevOps & SRE', description: 'Master DevOps practices, CI/CD pipelines, containerization, and site reliability engineering.' },
+    { title: 'Data Analytics', description: 'Gain hands-on expertise in analytics, visualization, and business intelligence using modern tools.' },
+    { title: 'Data Engineering', description: 'Learn to build scalable data pipelines, ETL processes, and big data solutions.' }
   ];
 
-
-
   return (
-    <section style={{ padding: '2rem 1rem', backgroundColor: '#f8f9fa' }}>
-      <div ref={sectionRef} style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-        <h2 className="trending-title" style={{ color: '#00315d', fontSize: '2.5rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', animation: isVisible ? 'fadeInUp 1s ease-out' : 'none', opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(30px)' }}>
+    <section style={{ padding: '4rem 1rem', backgroundColor: '#f8f9fa' }}>
+      <div ref={sectionRef} style={{ textAlign: 'center', marginBottom: '2rem' }}>
+        <h2 className="trending-title" style={{ color: '#00315d', fontSize: '2.5rem', marginBottom: '1rem', animation: isVisible ? 'fadeInUp 1s ease-out' : 'none', opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(30px)' }}>
           Trending Courses
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="#1e3a8a" style={{
-            animation: 'float 3s ease-in-out infinite',
-            filter: 'drop-shadow(0 2px 4px rgba(30, 58, 138, 0.3))'
-          }}>
-            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6M22,4H16V6H22V4Z"/>
-          </svg>
         </h2>
         <style>
           {`
@@ -56,11 +78,6 @@ const TrendingCourses = () => {
             @keyframes cardFloat {
               0%, 100% { transform: translateY(0px); }
               50% { transform: translateY(-15px); }
-            }
-            @keyframes gradientMove {
-              0% { background-position: 0% 50%; }
-              50% { background-position: 100% 50%; }
-              100% { background-position: 0% 50%; }
             }
             @keyframes fadeInUp {
               0% {
@@ -80,17 +97,15 @@ const TrendingCourses = () => {
             }
             @media (max-width: 768px) {
               .course-card {
-                transform-style: preserve-3d !important;
-                perspective: 1000px !important;
-              }
-              .course-card:hover {
-                animation: none !important;
+                transform-style: flat !important;
+                perspective: none !important;
               }
               .course-card:hover .card-inner {
                 transform: none !important;
               }
               .card-inner {
-                transform-style: preserve-3d !important;
+                transform-style: flat !important;
+                transform: none !important;
               }
             }
             .card-inner {
@@ -100,9 +115,6 @@ const TrendingCourses = () => {
               text-align: center;
               transition: transform 0.8s;
               transform-style: preserve-3d;
-            }
-            .course-card:hover {
-              animation: cardFloat 2s ease-in-out infinite;
             }
             .course-card:hover .card-inner {
               transform: rotateY(180deg);
@@ -127,27 +139,55 @@ const TrendingCourses = () => {
               transform: rotateY(180deg);
               color: white;
             }
+            @media (max-width: 1024px) {
+              .course-container {
+                padding: 0 3rem !important;
+              }
+            }
             @media (max-width: 768px) {
+              section {
+                overflow: visible !important;
+              }
               .trending-title {
                 font-size: 1.8rem !important;
-                white-space: nowrap !important;
-                text-align: left !important;
-                justify-content: flex-start !important;
-                margin-left: 1rem !important;
+                text-align: center !important;
+                justify-content: center !important;
+                flex-wrap: wrap !important;
               }
+              .trending-underline {
+                width: 150px !important;
+                margin: 1rem auto !important;
+              }
+            @media (max-width: 480px) {
+              .trending-title {
+                font-size: 1.5rem !important;
+              }
+              .course-container {
+                padding: 0 1.5rem !important;
+              }
+              .course-card {
+                height: 280px !important;
+              }
+              .card-front, .card-back {
+                padding: 1.5rem !important;
+              }
+            }
               .course-container {
                 position: relative !important;
                 display: flex !important;
                 align-items: center !important;
-                justify-content: center !important;
-                padding: 0 2.5rem !important;
-                height: 320px !important;
+                justify-content: flex-start !important;
+                padding: 2rem 0 !important;
+                height: auto !important;
+                overflow: visible !important;
               }
               .course-card {
-                width: calc(100vw - 80px) !important;
-                max-width: 320px !important;
+                width: 100vw !important;
+                max-width: 100vw !important;
                 height: 280px !important;
                 flex-shrink: 0 !important;
+                padding: 0 2rem !important;
+                box-sizing: border-box !important;
               }
               .card-front, .card-back {
                 padding: 1.5rem !important;
@@ -165,56 +205,39 @@ const TrendingCourses = () => {
                 white-space: nowrap !important;
                 min-width: auto !important;
                 position: absolute !important;
-                bottom: 0.5rem !important;
+                bottom: 1.5rem !important;
                 left: 50% !important;
                 transform: translateX(-50%) !important;
                 margin-top: 0 !important;
               }
               .nav-arrow {
-                position: absolute !important;
-                top: 50% !important;
-                transform: translateY(-50%) !important;
-                width: 35px !important;
-                height: 35px !important;
-                border-radius: 50% !important;
-                background: linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%) !important;
-                border: none !important;
-                color: white !important;
-                cursor: pointer !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                z-index: 100 !important;
-                box-shadow: 0 3px 8px rgba(0,49,93,0.3) !important;
-                font-size: 16px !important;
-                font-weight: bold !important;
-              }
-              .nav-arrow:hover {
-                transform: translateY(-50%) scale(1.05) !important;
-                box-shadow: 0 4px 10px rgba(0,49,93,0.4) !important;
-              }
-              .nav-arrow.left {
-                left: 5px !important;
-              }
-              .nav-arrow.right {
-                right: 5px !important;
+                display: none !important;
               }
               .courses-wrapper {
-                width: 100% !important;
-                overflow: hidden !important;
+                width: 100vw !important;
+                overflow: visible !important;
                 display: flex !important;
-                justify-content: center !important;
+                justify-content: flex-start !important;
               }
               .mobile-course-display {
-                width: 100% !important;
                 display: flex !important;
-                justify-content: center !important;
+                justify-content: flex-start !important;
                 align-items: center !important;
+                overflow: visible !important;
+                padding: 1rem 0 !important;
+              }
+              .mobile-course-display .course-card {
+                margin: 0 !important;
+              }
+              .mobile-course-display .course-card .card-front,
+              .mobile-course-display .course-card .card-back {
+                margin: 0 auto !important;
+                max-width: 320px !important;
               }
             }
           `}
         </style>
-        <div style={{
+        <div className="trending-underline" style={{
           width: '300px',
           height: '4px',
           background: 'linear-gradient(90deg, #1e3a8a, #3b82f6, #60a5fa, #1e3a8a, #3b82f6)',
@@ -227,6 +250,9 @@ const TrendingCourses = () => {
       
       <div className="course-container" 
         ref={scrollRef}
+        onTouchStart={window.innerWidth <= 768 ? handleTouchStart : undefined}
+        onTouchMove={window.innerWidth <= 768 ? handleTouchMove : undefined}
+        onTouchEnd={window.innerWidth <= 768 ? handleTouchEnd : undefined}
         onMouseMove={(e) => {
           const container = scrollRef.current;
           if (!container) return;
@@ -249,31 +275,36 @@ const TrendingCourses = () => {
         style={{
           maxWidth: '1600px',
           margin: '0 auto',
-          padding: '20px 1rem',
-          overflow: 'hidden',
+          padding: '3rem 1rem',
+          overflow: 'visible',
           position: 'relative',
-          height: '450px'
+          height: 'auto',
+          minHeight: '400px',
+          touchAction: window.innerWidth <= 768 ? 'pan-y' : 'auto'
         }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
-        <button 
-          className="nav-arrow left"
-          onClick={() => currentIndex > 0 && setCurrentIndex(prev => prev - 1)}
-          style={{
-            display: window.innerWidth <= 768 ? 'flex' : 'none'
-          }}
-        >
-          ‹
-        </button>
-        
-        <div className="courses-wrapper" style={{ overflow: 'hidden', width: '100%' }}>
+        <div className="courses-wrapper" style={{ overflow: 'visible', width: '100%' }}>
           {window.innerWidth <= 768 ? (
-            <div className="mobile-course-display">
-              <div key={currentIndex} className="course-card">
+            <div className="mobile-course-display" style={{
+              display: 'flex',
+              transition: 'transform 0.3s ease-out',
+              transform: `translateX(-${currentIndex * 100}vw)`,
+              width: `${courses.length * 100}vw`
+            }}>
+              {courses.map((course, index) => (
+              <div key={index} className="course-card" style={{
+                width: '100vw',
+                minWidth: '100vw',
+                flexShrink: 0
+              }}>
                 <div className="card-inner">
                   <div className="card-front">
                     <div>
-                      <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem', color: '#000000', fontWeight: '700' }}>{courses[currentIndex].title}</h3>
-                      <p style={{ color: '#475569', lineHeight: '1.6', fontSize: '0.95rem' }}>{courses[currentIndex].description}</p>
+                      <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem', color: '#000000', fontWeight: '700' }}>{course.title}</h3>
+                      <p style={{ color: '#475569', lineHeight: '1.6', fontSize: '0.95rem' }}>{course.description}</p>
                     </div>
                     <button style={{
                       background: 'linear-gradient(135deg, #00315d 0%, #004080 50%, #0066cc 100%)',
@@ -290,11 +321,11 @@ const TrendingCourses = () => {
                       bottom: '2rem',
                       left: '50%',
                       transform: 'translateX(-50%)'
-                    }}>View Details</button>
+                    }} onClick={onEnrollClick}>Enroll Now</button>
                   </div>
                   <div className="card-back">
                     <div>
-                      <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>{courses[currentIndex].title}</h3>
+                      <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem' }}>{course.title}</h3>
                       <p style={{ lineHeight: '1.6', fontSize: '0.95rem', marginBottom: '2rem' }}>Enroll now and get access to premium content, live sessions, and certification upon completion.</p>
                     </div>
                     <button style={{
@@ -311,10 +342,11 @@ const TrendingCourses = () => {
                       bottom: '2rem',
                       left: '50%',
                       transform: 'translateX(-50%)'
-                    }}>Enroll Now</button>
+                    }} onClick={onEnrollClick}>Enroll Now</button>
                   </div>
                 </div>
               </div>
+              ))}
             </div>
           ) : (
             <div style={{
@@ -347,7 +379,7 @@ const TrendingCourses = () => {
                         bottom: '2rem',
                         left: '50%',
                         transform: 'translateX(-50%)'
-                      }}>View Details</button>
+                      }} onClick={onEnrollClick}>Enroll Now</button>
                     </div>
                     <div className="card-back">
                       <div>
@@ -368,7 +400,7 @@ const TrendingCourses = () => {
                         bottom: '2rem',
                         left: '50%',
                         transform: 'translateX(-50%)'
-                      }}>Enroll Now</button>
+                      }} onClick={onEnrollClick}>Enroll Now</button>
                     </div>
                   </div>
                 </div>
@@ -376,16 +408,6 @@ const TrendingCourses = () => {
             </div>
           )}
         </div>
-        
-        <button 
-          className="nav-arrow right"
-          onClick={() => currentIndex < courses.length - 1 && setCurrentIndex(prev => prev + 1)}
-          style={{
-            display: window.innerWidth <= 768 ? 'flex' : 'none'
-          }}
-        >
-          ›
-        </button>
       </div>
       
       <div style={{

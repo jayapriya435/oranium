@@ -1,3 +1,15 @@
+/* Highlight for selected course in dropdown */
+.subcourse-item.selected-course {
+  background: rgba(59,130,246,0.12) !important;
+  color: #00315d !important;
+  font-weight: 700 !important;
+  border: 1.5px solid #3b82f6 !important;
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent !important;
@@ -7,7 +19,10 @@
 
 *:focus {
   outline: none !important;
-  box-shadow: none !important;
+}
+
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
 }
 
 button:focus, a:focus, input:focus, div:focus {
@@ -17,9 +32,11 @@ button:focus, a:focus, input:focus, div:focus {
 
 body {
   margin: 0;
-  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   line-height: 1.6;
 }
+
+
 
 .App {
   min-height: 100vh;
@@ -31,13 +48,13 @@ a {
   position: relative;
 }
 
-.nav-link {
+.oranium-nav-link {
   position: relative;
   overflow: hidden;
   padding-bottom: 8px;
 }
 
-.nav-link::after {
+.oranium-nav-link::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -48,11 +65,11 @@ a {
   transition: width 0.5s ease;
 }
 
-.nav-link:hover::after {
+.oranium-nav-link:hover::after {
   width: 100%;
 }
 
-.nav-link.active::after {
+.oranium-nav-link.active::after {
   width: 100%;
 }
 
@@ -68,6 +85,74 @@ button:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
+
+/* Professional dropdown styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a365d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1.2em;
+  padding-right: 2.5rem !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+select:hover {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+select:focus {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+select:disabled {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  cursor: not-allowed;
+}
+
+/* Ensure dropdown stays within viewport */
+select {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+select:focus {
+  position: relative;
+  z-index: 1000;
+}
+
+select option {
+  background: white !important;
+  color: #1a365d !important;
+  padding: 0.25rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  max-height: 24px;
+  overflow: hidden;
+}
+
+select option[value=""] {
+  background: white !important;
+  color: #1a365d !important;
+}
+
+select option:hover {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+select option:checked,
+select option[selected] {
+  background: #00315d !important;
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+
 
 @keyframes floatingLine {
   0% {
@@ -101,29 +186,160 @@ button:hover {
   }
 }
 
-/* Hide scrollbars */
-body {
-  overflow-x: hidden;
+/* Image optimization */
+img {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
+.logo-item {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.person-logo {
+  image-rendering: auto;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Performance optimizations */
+* {
+  transform: translateZ(0);
+  /* backface-visibility: hidden; */
+}
+
+/* Hide scrollbars */
 html, body {
+  overflow-x: hidden;
+  overflow-y: auto !important;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer 10+ */
 }
 
 html::-webkit-scrollbar,
-body::-webkit-scrollbar {
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
   display: none; /* WebKit */
+  width: 0;
+  height: 0;
+}
+
+/* Additional scrollbar hiding for all elements */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floating buttons always visible and sticky */
+.floating-social-container,
+.chatbot-container,
+#tawkchat-minified-box {
+  position: fixed !important;
+  /* z-index controlled by index.html - 9997 for tawk, 9996 for social */
+  pointer-events: auto !important;
+  isolation: isolate !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.floating-social-container *,
+.chatbot-container *,
+#tawkchat-minified-box * {
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+
+.chatbot-modal {
+  /* z-index controlled by index.html */
+  pointer-events: auto !important;
+  isolation: isolate !important;
+  visibility: visible !important;
+}
+
+.social-icons {
+  /* z-index controlled by index.html */
+  visibility: visible !important;
+}
+
+.social-icon {
+  /* z-index controlled by index.html */
+  visibility: visible !important;
+}
+
+/* Force floating buttons to be on top throughout entire website */
+.floating-social-container {
+  position: fixed !important;
+  bottom: 30px !important;
+  left: 30px !important;
+  /* z-index controlled by index.html - 9996 */
+  pointer-events: auto !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+#tawkchat-container, #tawkchat-minified-box {
+  position: fixed !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  /* z-index controlled by index.html - 9997 (below mobile menu 10000) */
+  pointer-events: auto !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.social-icons {
+  /* z-index controlled by index.html */
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.social-icon {
+  /* z-index controlled by index.html */
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* Override any conflicting styles */
+.floating-social-container,
+#tawkchat-container,
+#tawkchat-minified-box {
+  position: fixed !important;
 }
 
 @media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    gap: 1rem;
+  /* Reduce call button popup size on mobile */
+  .floating-social-container {
+    bottom: 15px !important;
+    left: 15px !important;
+    transform: scale(0.8) !important;
   }
   
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
+  .social-icons {
+    gap: 0.5rem !important;
+  }
+  
+  .social-icon {
+    width: 35px !important;
+    height: 35px !important;
+  }
+  
+  .social-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  
+  /* Reduce chatbot size on mobile */
+  #tawkchat-container, #tawkchat-minified-box {
+    bottom: 15px !important;
+    right: 15px !important;
+    transform: scale(0.8) !important;
   }
 }

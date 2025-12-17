@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import femalePerson from '../images/female_person.jpg';
+import malePerson from '../images/male_person.webp';
 
 // Logo imports
 import logo6d from '../images/logos/6d-logo-color.webp';
@@ -60,6 +62,46 @@ const Testimonials = () => {
 
   const [scrollPosition, setScrollPosition] = useState(0);
   const [expandedCards, setExpandedCards] = useState({});
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handleTouchStart = (e) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+    
+    const maxIndex = isMobile ? testimonials.length - 1 : 2;
+    
+    if (isLeftSwipe && scrollPosition < maxIndex) {
+      setScrollPosition(scrollPosition + 1);
+    }
+    
+    if (isRightSwipe && scrollPosition > 0) {
+      setScrollPosition(scrollPosition - 1);
+    }
+    
+    setTouchStart(0);
+    setTouchEnd(0);
+  };
 
   const toggleExpanded = (index) => {
     setExpandedCards(prev => ({
@@ -82,32 +124,32 @@ const Testimonials = () => {
     {
       name: 'Prasanth Nishal',
       quote: 'Oranium Tech is an excellent coaching centre! The teachers are highly specialised and really know their subjects. They help students with clear explanations and useful tips. The atmosphere is friendly and supportive.',
-      photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80'
+      photo: malePerson
     },
     {
       name: 'Sherin',
       quote: 'I completed my Software Testing course at Oranium Tech under the guidance of Reshmi ma\'am. Her teaching was clear, engaging, and truly inspiring. She made every concept easy to understand with real-world insights. Grateful for her guidance highly recommend Oranium Tech.',
-      photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80'
+      photo: femalePerson
     },
     {
       name: 'Barath Raja',
       quote: 'I completed the Software Testing course at Oranium Tech, and it was a great learning experience. I would definitely recommend Oranium Tech to anyone looking to start a career in software testing.',
-      photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80'
+      photo: malePerson
     },
     {
       name: 'Mohana Raji',
       quote: 'I completed the full stack developer course at Oranium Tech, and it was a great learning experience. My trainer, Reshmi, explained the topics in a simple and clear way, especially in front end, which helped me build strong automation skills.',
-      photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&q=80'
+      photo: femalePerson
     },
     {
       name: 'Shanmuga Priya',
       quote: 'Feeling Grateful & Excited! I\'m truly excited to my new beginning and I want to extend my heartfelt thanks to Oranium Tech each and everyone for their assist and the amazing team for making this opportunity possible. Your support and belief done a lot.',
-      photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80'
+      photo: femalePerson
     },
     {
       name: 'Sairam',
       quote: 'The course mentor was clear, engaging, and knowledgeable, making complex topics like Django and React easy to understand. They provided real-world examples and guided us through hands-on projects. Their teaching style was motivating, keeping me focused and confident.',
-      photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80'
+      photo: malePerson
     }
   ];
 
@@ -217,60 +259,104 @@ const Testimonials = () => {
           .logo-item:hover {
             transform: scale(1.1);
           }
+          @media (max-width: 1024px) {
+            .testimonials-section {
+              padding: 3rem 2rem !important;
+            }
+          }
           @media (max-width: 768px) {
             .testimonials-section {
               padding: 2rem 1rem !important;
             }
             .testimonials-title {
               font-size: 1.8rem !important;
-              text-align: left !important;
-              justify-content: flex-start !important;
-              margin-left: 1rem !important;
+              text-align: center !important;
             }
-            .testimonials-container {
-              height: 220px !important;
-              gap: 0 !important;
-              padding: 0 3rem !important;
-              flex-direction: column !important;
-              align-items: center !important;
+            .testimonials-underline {
+              width: 150px !important;
+              margin: 1rem auto !important;
+            }
+          }
+          @media (max-width: 480px) {
+            .testimonials-title {
+              font-size: 1.5rem !important;
             }
             .testimonial-card {
-              width: 300px !important;
-              min-height: 120px !important;
+              padding: 1.5rem !important;
+            }
+            .partners-title {
+              font-size: 1.3rem !important;
+            }
+            .logo-item {
+              height: 35px !important;
+              width: 70px !important;
+            }
+          }
+          @media (max-width: 768px) {
+            .testimonials-section {
+              overflow: visible !important;
+            }
+            .testimonials-container {
+              gap: 0 !important;
+              padding: 2rem 1.5rem !important;
+              overflow: visible !important;
+              position: relative !important;
+              width: 100% !important;
+              height: auto !important;
+            }
+            .testimonials-wrapper {
+              display: flex !important;
+              transition: transform 0.3s ease-out !important;
+              width: 100% !important;
+              gap: 1.5rem !important;
+            }
+            .testimonial-card {
+              width: calc(100% - 1.5rem) !important;
+              min-width: calc(100% - 1.5rem) !important;
+              min-height: auto !important;
               padding: 1rem !important;
               background: white !important;
               flex-direction: column !important;
               text-align: center !important;
+              flex-shrink: 0 !important;
+              box-sizing: border-box !important;
+            }
+            .testimonial-card > div:first-child {
+              margin-bottom: 0.3rem !important;
             }
             .testimonial-card > div:last-child {
               flex-direction: column !important;
               align-items: center !important;
               text-align: center !important;
+              gap: 0.8rem !important;
             }
             .testimonial-image {
-              width: 100px !important;
-              height: 100px !important;
-              margin-bottom: 1rem !important;
+              width: 80px !important;
+              height: 80px !important;
+              margin-bottom: 0 !important;
             }
             .testimonial-card p {
-              font-size: 0.9rem !important;
+              font-size: 0.85rem !important;
+              line-height: 1.5 !important;
             }
-            .testimonial-card h3 {
+            .testimonial-card > div:first-child > p {
               font-size: 1.1rem !important;
             }
+            .testimonial-card h3 {
+              font-size: 1rem !important;
+            }
             .star-3d {
-              font-size: 1.2rem !important;
+              font-size: 1rem !important;
+              margin-right: 2px !important;
             }
             .nav-button {
-              width: 40px !important;
-              height: 40px !important;
-              font-size: 20px !important;
+              display: none !important;
             }
           }
         `}
       </style>
 
-      <div ref={sectionRef} style={{ textAlign: 'center', marginBottom: '8rem', marginTop: '-3rem' }}>
+      <div ref={sectionRef} style={{ textAlign: 'center', marginBottom: '5rem', marginTop: '-3rem' }}>
         <h2
           className="testimonials-title"
           style={{
@@ -285,6 +371,7 @@ const Testimonials = () => {
           Success Stories
         </h2>
         <div
+          className="testimonials-underline"
           style={{
             width: '300px',
             height: '4px',
@@ -292,13 +379,14 @@ const Testimonials = () => {
               'linear-gradient(90deg, #1e3a8a, #3b82f6, #60a5fa, #1e3a8a, #3b82f6)',
             backgroundSize: '300% 100%',
             animation: 'gradientMove 3s linear infinite',
-            margin: '0 auto 2rem auto',
+            margin: '0 auto',
             borderRadius: '2px'
           }}
         ></div>
       </div>
 
       <div
+        className="testimonials-container"
         style={{
           position: 'relative',
           marginBottom: '6rem',
@@ -310,109 +398,209 @@ const Testimonials = () => {
           alignItems: 'center',
           gap: '3rem'
         }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
-        {testimonials.slice(scrollPosition, scrollPosition + (window.innerWidth <= 768 ? 1 : 2)).map((testimonial, index) => (
-          <div
-            key={scrollPosition * 2 + index}
-            className="testimonial-card"
-            style={{
-              backgroundColor: 'white',
-              padding: '1.5rem',
-              borderRadius: '20px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '2rem',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.2), 0 0 20px rgba(59, 130, 246, 0.1)',
-              border: '2px solid rgba(59, 130, 246, 0.1)',
-              width: '600px',
-              flexShrink: 0,
-
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.animation = 'continuousFloat 2s ease-in-out infinite';
-              const img = e.currentTarget.querySelector('.testimonial-image');
-              img.style.transform = 'scale(1.2) rotateZ(5deg) rotateX(10deg)';
-              img.style.boxShadow = '0 15px 30px rgba(59, 130, 246, 0.5)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.animation = 'none';
-              e.currentTarget.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
-              e.currentTarget.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-              const img = e.currentTarget.querySelector('.testimonial-image');
-              img.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
-              img.style.boxShadow = '0 8px 16px rgba(0,0,0,0.15)';
-              img.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            }}
-          >
-            <div style={{ marginBottom: '0.5rem' }}>
-              <p
+        <div 
+          className="testimonials-wrapper"
+          style={{
+            display: 'flex',
+            transform: isMobile ? `translateX(-${scrollPosition * 100}%)` : 'none',
+            transition: 'transform 0.3s ease-out',
+            width: isMobile ? '100%' : 'auto',
+            gap: isMobile ? '0' : '3rem'
+          }}
+        >
+          {isMobile ? (
+            testimonials.map((testimonial, index) => (
+              <div
+                key={index}
+                className="testimonial-card"
                 style={{
-                  fontWeight: '700',
-                  color: '#334155',
-                  fontSize: '1.4rem',
-                  margin: '0 0 0.2rem 0'
+                  backgroundColor: 'white',
+                  padding: '1.5rem',
+                  borderRadius: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.2), 0 0 20px rgba(59, 130, 246, 0.1)',
+                  border: '2px solid rgba(59, 130, 246, 0.1)',
+                  width: '100%',
+                  minWidth: '100%',
+                  flexShrink: 0,
                 }}
               >
-                {testimonial.name}
-              </p>
-              <div style={{ marginBottom: '0.3rem' }}>
-                {[...Array(5)].map((_, starIndex) => (
-                  <span key={starIndex} className="star-3d" style={{ fontSize: '1.8rem', marginRight: '4px' }}>★</span>
-                ))}
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem' }}>
-              <img
-                src={testimonial.photo}
-                alt={testimonial.name}
-                className="testimonial-image"
-                style={{
-                  width: '140px',
-                  height: '140px',
-                  objectFit: 'cover',
-                  border: '4px solid #e2e8f0',
-                  borderRadius: `${45 + (scrollPosition * 2 + index) * 5}% ${55 - (scrollPosition * 2 + index) * 3}% ${35 + (scrollPosition * 2 + index) * 4}% ${65 - (scrollPosition * 2 + index) * 2}% / ${50 + (scrollPosition * 2 + index) * 2}% ${50 - (scrollPosition * 2 + index) * 3}% ${50 + (scrollPosition * 2 + index) * 4}% ${50 - (scrollPosition * 2 + index) * 1}%`,
-                  flexShrink: 0,
-                  boxShadow: '0 8px 16px rgba(0,0,0,0.15)',
-                  transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-                }}
-              />
-              <div style={{ flex: 1 }}>
-                <p
-                  style={{
-                    fontStyle: 'italic',
-                    color: '#64748b',
-                    fontSize: '1.1rem',
-                    lineHeight: '1.7',
-                    margin: 0
-                  }}
-                >
-                  "{expandedCards[scrollPosition * 2 + index] ? getRemainingText(testimonial.quote) : truncateText(testimonial.quote)}"
-                </p>
-                {testimonial.quote.length > 120 && (
-                  <button
-                    onClick={() => toggleExpanded(scrollPosition * 2 + index)}
+                <div style={{ marginBottom: '0.2rem' }}>
+                  <p
                     style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#3b82f6',
-                      cursor: 'pointer',
-                      fontSize: '0.9rem',
-                      fontWeight: '600',
-                      marginTop: '0.5rem',
-                      padding: 0
+                      fontWeight: '700',
+                      color: '#334155',
+                      fontSize: '1.4rem',
+                      margin: '0 0 0.2rem 0'
                     }}
                   >
-                    {expandedCards[scrollPosition * 2 + index] ? 'Read Less' : 'Read More'}
-                  </button>
-                )}
-
+                    {testimonial.name}
+                  </p>
+                  <div style={{ marginBottom: '0.2rem' }}>
+                    {[...Array(5)].map((_, starIndex) => (
+                      <span key={starIndex} className="star-3d" style={{ fontSize: '1.4rem', marginRight: '3px' }}>★</span>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.8rem' }}>
+                  <img
+                    src={testimonial.photo}
+                    alt={testimonial.name}
+                    className="testimonial-image"
+                    style={{
+                      width: '140px',
+                      height: '140px',
+                      objectFit: 'cover',
+                      border: '4px solid #e2e8f0',
+                      borderRadius: `${45 + index * 5}% ${55 - index * 3}% ${35 + index * 4}% ${65 - index * 2}% / ${50 + index * 2}% ${50 - index * 3}% ${50 + index * 4}% ${50 - index * 1}%`,
+                      flexShrink: 0,
+                      boxShadow: '0 8px 16px rgba(0,0,0,0.15)',
+                      transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }}
+                  />
+                  <div style={{ flex: 1, textAlign: 'center' }}>
+                    <p
+                      style={{
+                        fontStyle: 'italic',
+                        color: '#64748b',
+                        fontSize: '1rem',
+                        lineHeight: '1.6',
+                        margin: 0
+                      }}
+                    >
+                      "{expandedCards[index] ? testimonial.quote : truncateText(testimonial.quote)}"
+                    </p>
+                    {testimonial.quote.length > 120 && (
+                      <button
+                        onClick={() => toggleExpanded(index)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: '#3b82f6',
+                          cursor: 'pointer',
+                          fontSize: '0.85rem',
+                          fontWeight: '600',
+                          marginTop: '0.4rem',
+                          padding: 0
+                        }}
+                      >
+                        {expandedCards[index] ? 'Read Less' : 'Read More'}
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        ))}
-        {scrollPosition > 0 && (
+            ))
+          ) : (
+            testimonials.slice(scrollPosition * 2, scrollPosition * 2 + 2).map((testimonial, index) => (
+              <div
+                key={scrollPosition * 2 + index}
+                className="testimonial-card"
+                style={{
+                  backgroundColor: 'white',
+                  padding: '1.5rem',
+                  borderRadius: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '2rem',
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.2), 0 0 20px rgba(59, 130, 246, 0.1)',
+                  border: '2px solid rgba(59, 130, 246, 0.1)',
+                  width: '600px',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.animation = 'continuousFloat 2s ease-in-out infinite';
+                  const img = e.currentTarget.querySelector('.testimonial-image');
+                  img.style.transform = 'scale(1.2) rotateZ(5deg) rotateX(10deg)';
+                  img.style.boxShadow = '0 15px 30px rgba(59, 130, 246, 0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.animation = 'none';
+                  e.currentTarget.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
+                  e.currentTarget.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                  const img = e.currentTarget.querySelector('.testimonial-image');
+                  img.style.transform = 'scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg)';
+                  img.style.boxShadow = '0 8px 16px rgba(0,0,0,0.15)';
+                  img.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                }}
+              >
+                <div style={{ marginBottom: '0.5rem' }}>
+                  <p
+                    style={{
+                      fontWeight: '700',
+                      color: '#334155',
+                      fontSize: '1.4rem',
+                      margin: '0 0 0.2rem 0'
+                    }}
+                  >
+                    {testimonial.name}
+                  </p>
+                  <div style={{ marginBottom: '0.3rem' }}>
+                    {[...Array(5)].map((_, starIndex) => (
+                      <span key={starIndex} className="star-3d" style={{ fontSize: '1.8rem', marginRight: '4px' }}>★</span>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem' }}>
+                  <img
+                    src={testimonial.photo}
+                    alt={testimonial.name}
+                    className="testimonial-image"
+                    style={{
+                      width: '140px',
+                      height: '140px',
+                      objectFit: 'cover',
+                      border: '4px solid #e2e8f0',
+                      borderRadius: `${45 + (scrollPosition * 2 + index) * 5}% ${55 - (scrollPosition * 2 + index) * 3}% ${35 + (scrollPosition * 2 + index) * 4}% ${65 - (scrollPosition * 2 + index) * 2}% / ${50 + (scrollPosition * 2 + index) * 2}% ${50 - (scrollPosition * 2 + index) * 3}% ${50 + (scrollPosition * 2 + index) * 4}% ${50 - (scrollPosition * 2 + index) * 1}%`,
+                      flexShrink: 0,
+                      boxShadow: '0 8px 16px rgba(0,0,0,0.15)',
+                      transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <p
+                      style={{
+                        fontStyle: 'italic',
+                        color: '#64748b',
+                        fontSize: '1.1rem',
+                        lineHeight: '1.7',
+                        margin: 0
+                      }}
+                    >
+                      "{expandedCards[scrollPosition * 2 + index] ? getRemainingText(testimonial.quote) : truncateText(testimonial.quote)}"
+                    </p>
+                    {testimonial.quote.length > 120 && (
+                      <button
+                        onClick={() => toggleExpanded(scrollPosition * 2 + index)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: '#3b82f6',
+                          cursor: 'pointer',
+                          fontSize: '0.9rem',
+                          fontWeight: '600',
+                          marginTop: '0.5rem',
+                          padding: 0
+                        }}
+                      >
+                        {expandedCards[scrollPosition * 2 + index] ? 'Read Less' : 'Read More'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+        {scrollPosition > 0 && !isMobile && (
           <button
+            className="nav-button"
             onClick={() => setScrollPosition(Math.max(0, scrollPosition - 1))}
             style={{
               position: 'absolute',
@@ -441,9 +629,10 @@ const Testimonials = () => {
           </button>
         )}
 
-        {scrollPosition < (window.innerWidth <= 768 ? testimonials.length - 1 : 2) && (
+        {scrollPosition < 2 && !isMobile && (
           <button
-            onClick={() => setScrollPosition(Math.min(window.innerWidth <= 768 ? testimonials.length - 1 : 2, scrollPosition + 1))}
+            className="nav-button"
+            onClick={() => setScrollPosition(Math.min(2, scrollPosition + 1))}
             style={{
               position: 'absolute',
               right: '10px',
@@ -480,7 +669,7 @@ const Testimonials = () => {
           marginTop: '5rem'
         }}
       >
-        {Array.from({ length: window.innerWidth <= 768 ? testimonials.length : 3 }).map((_, index) => (
+        {Array.from({ length: isMobile ? testimonials.length : 3 }).map((_, index) => (
           <div
             key={index}
             style={{

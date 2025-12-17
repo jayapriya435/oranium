@@ -1,0 +1,48 @@
+
+
+=== NEW REQUEST 2025-12-05 06:42:50 ===
+Method: POST
+Raw input: {"course":"Azure Training","fullName":"yyy","mobile":"8925345329","email":"pjpriya435@gmail.com"}
+Parsed input: Array
+(
+    [course] => Azure Training
+    [fullName] => yyy
+    [mobile] => 8925345329
+    [email] => pjpriya435@gmail.com
+)
+
+Loading PHPMailer...
+PHPMailer loaded
+Connecting to database...
+
+
+=== NEW REQUEST 2025-12-05 06:43:46 ===
+Method: POST
+Raw input: {"course":"Azure Training","fullName":"yy","mobile":"8925345329","email":"pipriya435@gmail.com"}
+Parsed input: Array
+(
+    [course] => Azure Training
+    [fullName] => yy
+    [mobile] => 8925345329
+    [email] => pipriya435@gmail.com
+)
+
+Loading PHPMailer...
+PHPMailer loaded
+Connecting to database...
+
+
+=== NEW REQUEST 2025-12-05 06:52:21 ===
+Method: POST
+Raw input: {"course":"Azure Training","fullName":"gg","mobile":"8925345329","email":"pjpriya435@gmail.com"}
+Parsed input: Array
+(
+    [course] => Azure Training
+    [fullName] => gg
+    [mobile] => 8925345329
+    [email] => pjpriya435@gmail.com
+)
+
+Loading PHPMailer...
+PHPMailer loaded
+Connecting to database...
