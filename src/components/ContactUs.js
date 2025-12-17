@@ -367,26 +367,18 @@ const ContactUs = () => {
 
         @media (max-width: 768px) {
           .contact-hero {
-            padding: 1.5rem !important;
-            margin-top: -85px !important;
-            padding-top: 85px !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-            box-sizing: border-box !important;
+            padding: 0rem 1.5rem 3rem !important;
+            padding-top: 0px !important;
+            margin-top: 0 !important;
+            min-height: 600px !important;
           }
           .contact-hero > div:last-child {
-            padding-top: 0 !important;
+            padding-top: 20rem !important;
             text-align: left !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: center !important;
-            height: 100% !important;
           }
           .contact-hero h1 {
             font-size: 1.5rem !important;
             line-height: 1.3 !important;
-            margin-bottom: 1rem !important;
           }
           .contact-hero p {
             font-size: 0.95rem !important;
@@ -401,10 +393,6 @@ const ContactUs = () => {
           }
           .contact-grid > div:first-child h2 {
             text-align: center !important;
-            font-size: 1.8rem !important;
-          }
-          .contact-grid > div:last-child {
-            width: 90% !important;
             max-width: 350px !important;
             margin: 0 auto !important;
           }
@@ -418,23 +406,13 @@ const ContactUs = () => {
 
         @media (max-width: 480px) {
           .contact-hero {
-            padding: 1rem !important;
-            margin-top: -85px !important;
-            padding-top: 85px !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-            box-sizing: border-box !important;
+            padding: 0rem 1rem 2rem !important;
+            padding-top: 0px !important;
+            margin-top: 0 !important;
+            min-height: 400px !important;
           }
           .contact-hero > div:last-child {
-            padding-top: 0 !important;
-          }
-          .contact-hero h1 {
-            font-size: 1.3rem !important;
-            margin-bottom: 0.8rem !important;
-          }
-          .contact-hero p {
-            font-size: 0.9rem !important;
+            padding-top: 8rem !important;
           }
           .contact-section {
             padding: 1.5rem 1rem !important;

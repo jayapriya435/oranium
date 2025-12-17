@@ -252,7 +252,7 @@ const Header = ({ onCourseSelect, onEnrollClick, activePage = 'home', onHomeClic
 
         @media (max-width: 768px) {
           .promo-banner {
-            display: none !important;
+            display: none;
           }
         }
 
@@ -356,45 +356,39 @@ const Header = ({ onCourseSelect, onEnrollClick, activePage = 'home', onHomeClic
           }
 
           .top-contact-container {
-            display: inline-flex;
+            display: block;
             padding: 0;
             white-space: nowrap;
-            animation: scrollContent 25s linear infinite;
-            gap: 0;
+            animation: scrollContent 20s linear infinite;
           }
 
           .top-contact-left,
           .top-contact-right {
             display: inline-flex;
-            gap: 0;
-            align-items: center;
+            gap: 15px;
+            padding-right: 40px;
           }
 
           .top-contact-left-duplicate,
           .top-contact-right-duplicate {
             display: inline-flex;
-            gap: 0;
-            align-items: center;
+            gap: 15px;
+            padding-right: 40px;
           }
 
           .top-contact-item {
-            padding: 0 15px;
+            padding: 0 12px;
             border-right: 1px solid rgba(255, 255, 255, 0.3);
             font-size: 13px;
             white-space: nowrap;
           }
 
-          .top-contact-item:first-child {
-            padding-left: 20px;
+          .top-contact-item:last-child {
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
           }
 
           .top-contact-item a {
             white-space: nowrap;
-          }
-
-          .social-links {
-            padding: 0 15px;
-            border-right: 1px solid rgba(255, 255, 255, 0.3);
           }
 
           .social-link {

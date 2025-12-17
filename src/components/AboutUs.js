@@ -190,13 +190,10 @@ const AboutUs = ({ onHomeClick, onConnectClick }) => {
 
         @media (max-width: 768px) {
           .hero-section {
-            padding: 1.5rem !important;
-            margin-top: -85px !important;
-            padding-top: 85px !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-            box-sizing: border-box !important;
+            padding: 0rem 1.5rem 3rem !important;
+            padding-top: 0px !important;
+            margin-top: 0 !important;
+            min-height: 400px !important;
           }
           .hero-section > div:first-child {
             background-position: 60% center !important;
@@ -204,21 +201,8 @@ const AboutUs = ({ onHomeClick, onConnectClick }) => {
           .hero-section > div:nth-child(2) {
             background: rgba(0, 0, 0, 0.6) !important;
           }
-          .diagonal-blue-frame {
-            display: none !important;
-          }
-          .hero-section > div:nth-child(4) {
-            padding: 0 !important;
-            display: flex !important;
-            align-items: center !important;
-            height: 100% !important;
-          }
-          .hero-section h1 {
-            font-size: 1.8rem !important;
-            margin-bottom: 1rem !important;
-          }
-          .hero-section p {
-            font-size: 0.95rem !important;
+          .hero-section > div:nth-child(3) {
+            padding: 4rem 1.5rem 4rem !important;
           }
           .hero-section h1 {
             font-size: 2rem !important;
@@ -273,27 +257,12 @@ const AboutUs = ({ onHomeClick, onConnectClick }) => {
 
         @media (max-width: 480px) {
           .hero-section {
-            padding: 1rem !important;
-            margin-top: -85px !important;
-            padding-top: 85px !important;
-            min-height: 100vh !important;
-            height: 100vh !important;
-            overflow: hidden !important;
-            box-sizing: border-box !important;
-          }
-          .hero-section > div:nth-child(4) {
-            padding: 0 !important;
-          }
-          .hero-section h1 {
-            font-size: 1.5rem !important;
-            margin-bottom: 0.8rem !important;
-          }
-          .hero-section p {
-            font-size: 0.9rem !important;
-          }
-          .hero-section button {
-            padding: 0.8rem 1.8rem !important;
-            font-size: 0.95rem !important;
+            padding-top: 0px !important;
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-bottom: 2rem !important;
+            margin-top: 0 !important;
+            min-height: 350px !important;
           }
           .content-section {
             padding: 2rem 1rem !important;
@@ -331,7 +300,7 @@ const AboutUs = ({ onHomeClick, onConnectClick }) => {
           bottom: 0,
           backgroundImage: `url(${aboutUsMain})`,
           backgroundSize: 'cover',
-          backgroundPosition: 'center 30%',
+          backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
           zIndex: 1
         }}></div>
@@ -345,19 +314,6 @@ const AboutUs = ({ onHomeClick, onConnectClick }) => {
           bottom: 0,
           background: 'rgba(0, 0, 0, 0.3)',
           zIndex: 1
-        }}></div>
-
-        {/* Blue Transparent Blur Frame - Diagonal Left Half */}
-        <div className="diagonal-blue-frame" style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          clipPath: 'polygon(0 0, 60% 0, 40% 100%, 0 100%)',
-          background: 'rgba(0, 31, 63, 0.5)',
-          backdropFilter: 'blur(8px)',
-          zIndex: 2
         }}></div>
 
         {/* Content */}

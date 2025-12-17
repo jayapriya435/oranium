@@ -260,10 +260,10 @@ const Footer = ({ onHomeClick, onAboutClick, onContactClick, onCourseSelect }) =
               <a href="mailto:oraniumtech@gmail.com" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>oraniumtech@gmail.com</a>
             </p>
             <p style={{ margin: 0, color: '#bdc3c7', fontSize: '1.1rem' }}>
-              <span className="contact-number-line">Chrompet Branch: <a href="tel:+918072363772" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>8072363772</a> / <a href="tel:+919840076968" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>9840076968</a></span>
+              Chrompet Branch: <a href="tel:+918072363772" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>8072363772</a> / <a href="tel:+919840076968" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>9840076968</a>
             </p>
             <p style={{ margin: 0, color: '#bdc3c7', fontSize: '1.1rem' }}>
-              <span className="contact-number-line">Velachery Branch: <a href="tel:+918072363772" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>8072363772</a> / <a href="tel:+919840076968" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>9840076968</a></span>
+              Velachery Branch: <a href="tel:+918072363772" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>8072363772</a> / <a href="tel:+919840076968" className="footer-contact" style={{ color: '#bdc3c7', textDecoration: 'none' }}>9840076968</a>
             </p>
             <p style={{ margin: 0, color: '#bdc3c7', fontSize: '1.1rem' }}>Chennai, India (Head Office)</p>
           </div>

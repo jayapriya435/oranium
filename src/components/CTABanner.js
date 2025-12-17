@@ -64,7 +64,7 @@ const CTABanner = ({ onCareerGuidanceClick }) => {
               }
               @media (max-width: 768px) {
                 section {
-                  padding: 2rem 0.75rem !important;
+                  padding: 2rem 1rem !important;
                 }
                 .cta-content {
                   flex-direction: column !important;
@@ -86,9 +86,9 @@ const CTABanner = ({ onCareerGuidanceClick }) => {
                   padding-left: 0 !important;
                 }
                 .cta-content h2 {
-                  font-size: 1.75rem !important;
+                  font-size: 2rem !important;
                   text-align: left !important;
-                  line-height: 1.3 !important;
+                  line-height: 1.2 !important;
                   margin-bottom: 1rem !important;
                 }
                 .cta-content p {
@@ -116,12 +116,11 @@ const CTABanner = ({ onCareerGuidanceClick }) => {
                 section {
                   padding: 1.5rem 0.5rem !important;
                 }
-                .cta-content {
-                  padding: 1.75rem 1rem !important;
-                }
                 .cta-content h2 {
-                  font-size: 1.5rem !important;
+                  font-size: 1.6rem !important;
                 }
+                .cta-content button {
+
               }
             `}
           </style>
